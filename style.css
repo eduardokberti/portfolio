@@ -1,0 +1,54 @@
+/* Fonte geral */
+body {
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-image: url('Imagens/fundo.png'); 
+  background-size: contain; 
+  background-position: center;
+  background-color: #f8f7f7;
+  text-align: center;
+}
+
+/* Centralizando conteúdo */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 50px 20px;
+}
+
+/* Estilo do menu de links */
+nav {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  padding: 12px 25px;
+  color: #333;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(243, 243, 243, 0.1);
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+nav a:hover {
+  background: #feffff;
+  color: #250381;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  transform: translateY(-3px);
+}
+
+h1 u {
+  text-decoration-color: #eeeff0;
+}
+
+img {
+  margin-top: 20px;
+  border-radius: 10px;
+}

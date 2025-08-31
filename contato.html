@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 400px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+    input, textarea, button {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      background: #250381;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #3b07c4;
+    }
+    /* Caixa de obrigado oculta por padrão */
+    #msgObrigado {
+      display: none;
+      margin: 20px auto;
+      padding: 15px;
+      max-width: 400px;
+      background: #4CAF50;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 style="color:white;"><u>Contato</u></h1>
+    <h2 style="color:white; ">Envie sua mensagem</h2>
+    <h2 style="color:white; font-size:80%;">Email: eduardoberti93@gmail.com</h2>
+
+    <!-- Formulário -->
+    <form id="formContato" action="https://formsubmit.co/eduardoberti93@gmail.com" method="POST">
+      <input type="text" name="name" placeholder="Seu nome" required>
+      <input type="email" name="email" placeholder="Seu e-mail" required>
+      <textarea name="message" rows="5" placeholder="Digite sua mensagem..." required></textarea>
+      <button type="submit">Enviar</button>
+
+      <!-- Configurações extras do FormSubmit -->
+      <input type="hidden" name="_captcha" value="false">
+    </form>
+
+    <!-- Caixa de obrigado -->
+    <div id="msgObrigado">✅ Obrigado! Sua mensagem foi enviada.</div>
+
+    <!-- Menu -->
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="sobremim.html">Sobre mim</a>
+      <a href="formacao.html">Formação</a>
+      <a href="portfólio.html">Portfólio</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+  </div>
+
+  <script>
+    const form = document.getElementById('formContato');
+    const msg = document.getElementById('msgObrigado');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault(); // impede o redirecionamento padrão
+      
+      // Envia os dados via fetch para o FormSubmit
+      const formData = new FormData(form);
+      await fetch(form.action, {
+        method: 'POST',
+        body: formData
+      });
+
+      // Mostra a mensagem e reseta o formulário
+      msg.style.display = 'block';
+      form.reset();
+
+      // Esconde a mensagem depois de 5 segundos (opcional)
+      setTimeout(() => {
+        msg.style.display = 'none';
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
